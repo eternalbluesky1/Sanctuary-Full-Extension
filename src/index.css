@@ -1,0 +1,215 @@
+/* DM Sans font with Vietnamese diacritics support */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+@import "tailwindcss";
+
+/* Custom theme variables */
+@theme {
+  /* 60-30-10 Rule: Dusty Coral Theme */
+  --color-bg-dark: #080808;
+  /* Pure Black (60%) */
+  --color-bg-card: rgba(18, 18, 18, 0.9);
+  /* Charcoal */
+  --color-bg-card-hover: rgba(30, 30, 30, 0.95);
+  /* Charcoal Light */
+
+  --color-text-primary: #F0EBE3;
+  /* Cream (30%) */
+  --color-text-secondary: #8B8B8B;
+  /* Warm Gray */
+  --color-text-muted: #5A5A5A;
+  /* Muted Gray */
+
+  --color-accent-warm: #C97B60;
+  /* Dusty Coral (10%) */
+  --color-accent-rest: #5EEAD4;
+  /* Soft Teal */
+  --color-accent-selection: #C97B60;
+  /* Dusty Coral */
+  --color-spirit-tired: #C97B60;
+  /* Dusty Coral */
+  --color-spirit-critical: #E57373;
+  /* Soft Red */
+
+
+
+  --animate-breathe: breathe 6s ease-in-out infinite;
+  --animate-float: float 4s ease-in-out infinite;
+
+  @keyframes breathe {
+
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 0.9;
+    }
+
+    50% {
+      transform: scale(1.02);
+      opacity: 1;
+    }
+  }
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+}
+
+/* Base styles - Dim Ethereal */
+:root {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 14px;
+}
+
+body {
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-primary);
+  margin: 0;
+  min-height: 100vh;
+  min-width: 320px;
+  width: 100%;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+
+  /* Pure Black - No gradients */
+  background-image: none;
+}
+
+#root {
+  min-height: 100vh;
+  min-width: 320px;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* Glass Card - Muted */
+.glass-card {
+  background: var(--color-bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+  transform: translateY(-1px);
+}
+
+/* Progress Bars */
+.energy-bar {
+  height: 0.5rem;
+  border-radius: 9999px;
+  background-color: rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+.energy-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Speech Bubble */
+.speech-bubble {
+  position: relative;
+  background-color: rgba(51, 65, 85, 0.6);
+  /* Slate 700/60 */
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  padding: 0.875rem 1.125rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  letter-spacing: 0.01em;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.speech-bubble::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) translateY(100%);
+  border: 8px solid transparent;
+  border-top-color: rgba(51, 65, 85, 0.6);
+}
+
+/* Analytics Panel */
+.glass-panel {
+  background: rgba(15, 23, 42, 0.8);
+  /* Slate 900/80 */
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+/* Chart Container */
+.chart-container {
+  background: rgba(2, 6, 23, 0.6);
+  /* Slate 950/60 */
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 0.5rem;
+}
+
+/* Utilities */
+.min-w-0 {
+  min-width: 0;
+}
+
+.truncate-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+select {
+  max-width: 100%;
+  text-overflow: ellipsis;
+  background-color: transparent;
+  color: var(--color-text-primary);
+}
+
+/* Scrollbar refining */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.2);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.4);
+}
+
+/* Clickable element cursor styles */
+button,
+a,
+[role="button"],
+select,
+input[type="range"],
+label[for],
+.cursor-pointer {
+  cursor: pointer;
+}
